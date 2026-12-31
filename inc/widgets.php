@@ -1,6 +1,6 @@
 <?php
 /**
- * 精简小工具：广告 / 聚合文章 / 最新评论 / 标签云
+ * 精简小工具：广告 / 聚合文章 / 最新评论 / 标签云 / 网站统计
  *
  * @package newcafe
  */
@@ -15,6 +15,7 @@ function newcafe_register_widgets(): void {
     register_widget( 'Newcafe_Posts_Widget' );
     register_widget( 'Newcafe_Comments_Widget' );
     register_widget( 'Newcafe_Tags_Widget' );
+    register_widget( 'Newcafe_Stats_Widget' );
 }
 
 class Newcafe_Ad_Widget extends WP_Widget {
@@ -173,5 +174,73 @@ class Newcafe_Tags_Widget extends WP_Widget {
     public function form( $instance ) {
         echo '<p><label>标题<input class="widefat" name="' . esc_attr( $this->get_field_name( 'title' ) ) . '" value="' . esc_attr( $instance['title'] ?? '标签云' ) . '"></label></p>';
         echo '<p><label>数量<input class="tiny-text" name="' . esc_attr( $this->get_field_name( 'num' ) ) . '" value="' . esc_attr( $instance['num'] ?? 20 ) . '"></label></p>';
+    }
+}
+
+class Newcafe_Stats_Widget extends WP_Widget {
+    public function __construct() {
+        parent::__construct( 'newcafe_stats', 'newcafe-网站统计', array( 'description' => '显示文章、评论、标签、页面、分类、友链等站点统计。' ) );
+    }
+
+    public function widget( $args, $instance ) {
+        global $wpdb;
+
+        $title         = isset( $instance['title'] ) ? (string) $instance['title'] : '网站统计';
+        $establish     = $this->sanitize_establish_time( $instance['establish_time'] ?? '' );
+        $post_counts   = wp_count_posts( 'post' );
+        $page_counts   = wp_count_posts( 'page' );
+        $comments      = wp_count_comments();
+        $tag_counts    = wp_count_terms( array( 'taxonomy' => 'post_tag', 'hide_empty' => false ) );
+        $cat_counts    = wp_count_terms( array( 'taxonomy' => 'category', 'hide_empty' => false ) );
+        $link_count    = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->links} WHERE link_visible = 'Y'" );
+        $last_modified = $wpdb->get_var( "SELECT MAX(post_modified) FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_status IN ('publish','private')" );
+        $days          = max( 0, (int) floor( ( time() - (int) strtotime( $establish ) ) / DAY_IN_SECONDS ) );
+
+        $stats = array(
+            '文章总数' => (int) $post_counts->publish . ' 篇',
+            '评论数目' => (int) $comments->approved . ' 条',
+            '建站日期' => $establish,
+            '运行天数' => $days . ' 天',
+            '标签总数' => ( is_wp_error( $tag_counts ) ? 0 : (int) $tag_counts ) . ' 个',
+            '页面总数' => (int) $page_counts->publish . ' 个',
+            '分类总数' => ( is_wp_error( $cat_counts ) ? 0 : (int) $cat_counts ) . ' 个',
+            '友链总数' => $link_count . ' 个',
+            '最后更新' => $last_modified ? mysql2date( 'Y-m-d', $last_modified ) : '—',
+        );
+        if ( get_option( 'users_can_register' ) ) {
+            $stats['用户总数'] = count( get_users( array( 'fields' => 'ID' ) ) ) . ' 个';
+        }
+
+        echo $args['before_widget'];
+        $title = apply_filters( 'widget_title', $title );
+        if ( '' !== $title ) {
+            echo $args['before_title'] . esc_html( $title ) . $args['after_title'];
+        }
+        echo '<dl class="newcafe-site-stats">';
+        foreach ( $stats as $label => $value ) {
+            echo '<div class="newcafe-stat"><dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( $value ) . '</dd></div>';
+        }
+        echo '</dl>';
+        echo $args['after_widget'];
+    }
+
+    public function update( $new_instance, $old_instance ) {
+        return array(
+            'title'          => sanitize_text_field( $new_instance['title'] ?? '' ),
+            'establish_time' => $this->sanitize_establish_time( $new_instance['establish_time'] ?? '' ),
+        );
+    }
+
+    public function form( $instance ) {
+        echo '<p><label>标题<input class="widefat" name="' . esc_attr( $this->get_field_name( 'title' ) ) . '" value="' . esc_attr( $instance['title'] ?? '网站统计' ) . '"></label></p>';
+        echo '<p><label>建站日期<input class="widefat" name="' . esc_attr( $this->get_field_name( 'establish_time' ) ) . '" value="' . esc_attr( $instance['establish_time'] ?? '2014-08-01' ) . '" placeholder="YYYY-MM-DD"></label></p>';
+    }
+
+    private function sanitize_establish_time( $value ): string {
+        $value = substr( trim( sanitize_text_field( (string) $value ) ), 0, 10 );
+        if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) || false === strtotime( $value ) ) {
+            return '2014-08-01';
+        }
+        return $value;
     }
 }
