@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'NEWCAFE_VERSION', '1.3.8' );
+define( 'NEWCAFE_VERSION', '1.3.9' );
 
 require_once get_template_directory() . '/inc/settings.php';
 require_once get_template_directory() . '/inc/template-tags.php';

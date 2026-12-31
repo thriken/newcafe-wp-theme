@@ -1,6 +1,6 @@
 # newcafe WordPress 主题
 
-> 版本：1.3.8　|　PHP 8.0+　|　WordPress 6.0+
+> 版本：1.3.9　|　PHP 8.0+　|　WordPress 6.0+
 > 作者：thriken（<https://github.com/thriken/newcafe-wp-theme>）
 > 主题截图：`screenshot.png`（1200 × 900）
 
@@ -76,7 +76,7 @@ newcafe/
 
 ### 社交图标展示范围
 
-7 个社交地址统一输出在**页脚右侧**（`.newcafe-footer-top`）的独立小块中，与「统计代码」等已启用模块并排显示；留空的不输出，可通过 `newcafe_footer_blocks` 过滤器追加自定义小块。GO 跳转页是独立过渡页，不加载页脚。打赏模块只在文章页正文底部展示，且需填写收款码图片地址。
+7 个社交地址统一输出在**页脚右侧**（`.newcafe-footer-top`）的独立小块中；「附加页脚代码」「统计代码」也各占一个小块，启用即显示，纯脚本块不占位；留空的不输出，可通过 `newcafe_footer_blocks` 过滤器追加自定义小块。GO 跳转页是独立过渡页，不加载页脚。打赏模块只在文章页正文底部展示，且需填写收款码图片地址。
 
 ### 无特色图随机图
 

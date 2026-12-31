@@ -50,29 +50,40 @@
             if ( '' !== $newcafe_social_html ) {
                 $newcafe_footer_blocks['social'] = $newcafe_social_html;
             }
+            $newcafe_footer_code = trim( (string) newcafe_option( 'footer_code', '' ) );
+            if ( '' !== $newcafe_footer_code ) {
+                $newcafe_footer_blocks['custom'] = $newcafe_footer_code;
+            }
             $newcafe_stats_code = trim( (string) newcafe_option( 'stats_code', '' ) );
             if ( '' !== $newcafe_stats_code ) {
                 $newcafe_footer_blocks['stats'] = $newcafe_stats_code;
             }
             $newcafe_footer_blocks = apply_filters( 'newcafe_footer_blocks', $newcafe_footer_blocks );
+            $newcafe_is_script_only = static function ( string $html ): bool {
+                $visible = preg_replace(
+                    '#<script\b[^>]*>.*?</script>|<noscript\b[^>]*>.*?</noscript>|<style\b[^>]*>.*?</style>|<!--.*?-->#is',
+                    '',
+                    $html
+                );
+                return '' === trim( (string) $visible );
+            };
             if ( ! empty( $newcafe_footer_blocks ) ) :
                 ?>
                 <div class="newcafe-footer-blocks">
                     <?php foreach ( $newcafe_footer_blocks as $newcafe_block_key => $newcafe_block_html ) : ?>
-                        <div class="newcafe-footer-block newcafe-footer-block-<?php echo esc_attr( sanitize_html_class( (string) $newcafe_block_key ) ); ?>">
+                        <?php
+                        $newcafe_block_classes = 'newcafe-footer-block newcafe-footer-block-' . sanitize_html_class( (string) $newcafe_block_key );
+                        if ( $newcafe_is_script_only( (string) $newcafe_block_html ) ) {
+                            $newcafe_block_classes .= ' newcafe-footer-block-scriptonly';
+                        }
+                        ?>
+                        <div class="<?php echo esc_attr( $newcafe_block_classes ); ?>">
                             <?php echo $newcafe_block_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                         </div>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
         </div>
-
-        <?php
-        $footer_code = (string) newcafe_option( 'footer_code', '' );
-        if ( '' !== trim( $footer_code ) ) {
-            echo $footer_code; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-        }
-        ?>
     </div>
 </footer>
 

@@ -125,7 +125,7 @@ function newcafe_settings_fields(): array {
         'code' => array(
             'stats_code'  => array( '统计代码', 'textarea', '输出到页脚。仅未过滤 HTML 权限用户可保存原始代码。' ),
             'custom_css'  => array( '附加 CSS', 'textarea', '输出到前台样式末尾。' ),
-            'footer_code' => array( '附加页脚代码', 'textarea', '输出到 wp_footer。' ),
+            'footer_code' => array( '附加页脚代码', 'textarea', '输出在页脚右侧小块（可放统计图标等可见元素）。' ),
         ),
         'guide' => array(),
     );
