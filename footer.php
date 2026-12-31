@@ -44,14 +44,30 @@
                     <?php echo implode( '<span class="newcafe-footer-sep" aria-hidden="true">·</span>', $newcafe_footer_meta ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 </div>
             </div>
-            <?php echo newcafe_social_links_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <?php
+            $newcafe_footer_blocks = array();
+            $newcafe_social_html  = newcafe_social_links_html();
+            if ( '' !== $newcafe_social_html ) {
+                $newcafe_footer_blocks['social'] = $newcafe_social_html;
+            }
+            $newcafe_stats_code = trim( (string) newcafe_option( 'stats_code', '' ) );
+            if ( '' !== $newcafe_stats_code ) {
+                $newcafe_footer_blocks['stats'] = $newcafe_stats_code;
+            }
+            $newcafe_footer_blocks = apply_filters( 'newcafe_footer_blocks', $newcafe_footer_blocks );
+            if ( ! empty( $newcafe_footer_blocks ) ) :
+                ?>
+                <div class="newcafe-footer-blocks">
+                    <?php foreach ( $newcafe_footer_blocks as $newcafe_block_key => $newcafe_block_html ) : ?>
+                        <div class="newcafe-footer-block newcafe-footer-block-<?php echo esc_attr( sanitize_html_class( (string) $newcafe_block_key ) ); ?>">
+                            <?php echo $newcafe_block_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
 
         <?php
-        $stats = (string) newcafe_option( 'stats_code', '' );
-        if ( '' !== trim( $stats ) ) {
-            echo $stats; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- 仅 unfiltered_html 管理员可保存原始代码。
-        }
         $footer_code = (string) newcafe_option( 'footer_code', '' );
         if ( '' !== trim( $footer_code ) ) {
             echo $footer_code; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
