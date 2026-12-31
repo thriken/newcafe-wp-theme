@@ -11,7 +11,7 @@ if ( ! $query instanceof WP_Query || ! $query->have_posts() ) {
     return;
 }
 ?>
-<div class="newcafe-card-grid">
+<div class="newcafe-card-grid" data-cols="<?php echo (int) newcafe_card_grid_columns( (int) $query->post_count ); ?>">
     <?php
     while ( $query->have_posts() ) :
         $query->the_post();

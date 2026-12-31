@@ -1,6 +1,6 @@
 # newcafe WordPress 主题
 
-> 版本：1.3.4　|　PHP 8.0+　|　WordPress 6.0+
+> 版本：1.3.7　|　PHP 8.0+　|　WordPress 6.0+
 > 作者：thriken（<https://github.com/thriken/newcafe-wp-theme>）
 > 主题截图：`screenshot.png`（1200 × 900）
 
@@ -34,6 +34,8 @@ newcafe/
 ├── inc/
 │   ├── settings.php           # 主题设置页与「主题说明」
 │   ├── template-tags.php      # 社交图标、随机图、版权等模板辅助函数
+│   ├── markdown.php           # Markdown 自动解析与旧文章残留修复
+│   ├── vendor/Parsedown.php   # 内置 Markdown 解析器
 │   ├── shortcodes.php         # 本机短代码与 Git 兼容层
 │   └── widgets.php            # 4 个内置小工具
 ├── assets/css/main.css        # 主样式（含深色模式与响应式）
@@ -148,6 +150,9 @@ newcafe/
 
 ## 旧文章兼容与代码高亮
 
+- **明暗模式**：页头提供切换按钮（日/月图标），选择保存在浏览器 `localStorage`；「站点风格」可设浅色、深色或跟随系统，首屏内联脚本避免闪白；
+- **卡片网格**：按当前页文章数量动态匹配 2~4 列（如 4→4 列、9→3 列 3+3+3、12→4 列、16→4 列；10 篇为 4+4+2），尾行不足时自动居中；
+- **Markdown**：`inc/markdown.php` 自动识别纯 Markdown 正文并用内置 Parsedown 解析；旧文章里残留的 `- 列表`、`[文字](链接)`、`**粗体**` 会按需修复；含 `[markdown]` 短代码时仍交给对应插件；
 - **代码块保护**：`the_content` 优先级 7 将 `<pre>` 中未转义的 HTML/PHP 源码转义为可见文本，已转义内容不会二次转义；
 - **语言识别**：`Prism.manual = true`，`assets/js/main.js` 自动识别 `php`、`markup`、`css`、`javascript`、`bash`、`sql`、`json`（含无 `<?php` 的 PHP 片段判定），再调用 `Prism.highlightAll()`；
 - **行号**：旧写法 `prettyprint linenums` 自动映射为 Prism `line-numbers`，宽行在代码块内部横向滚动，页面本身不出现横向滚动条；

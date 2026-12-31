@@ -3,6 +3,34 @@
 
   const config = window.NEWCAFE_CONFIG || {};
 
+  // 明暗模式切换
+  const themeToggle = document.querySelector('.newcafe-theme-toggle');
+  const colorSchemeKey = 'newcafe-color-scheme';
+  const prefersDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const applyColorScheme = (dark) => {
+    document.body.classList.toggle('newcafe-style-dark', dark);
+    document.body.classList.toggle('newcafe-style-light', !dark);
+    if (!themeToggle) return;
+    const label = dark ? '切换为浅色模式' : '切换为深色模式';
+    themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+  };
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = !document.body.classList.contains('newcafe-style-dark');
+      delete document.body.dataset.colorSchemeAuto;
+      try { window.localStorage.setItem(colorSchemeKey, next ? 'dark' : 'light'); } catch (e) {}
+      applyColorScheme(next);
+    });
+  }
+  applyColorScheme(document.body.classList.contains('newcafe-style-dark'));
+  if (prefersDark && prefersDark.addEventListener) {
+    prefersDark.addEventListener('change', (event) => {
+      if (document.body.dataset.colorSchemeAuto === '1') applyColorScheme(event.matches);
+    });
+  }
+
   // 移动端菜单
   const menuToggle = document.querySelector('.newcafe-menu-toggle');
   const nav = document.querySelector('.newcafe-nav');

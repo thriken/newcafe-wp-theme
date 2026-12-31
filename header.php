@@ -12,6 +12,25 @@
     <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
+<script>
+(function () {
+    var body = document.body;
+    if (!body) { return; }
+    var saved = null;
+    try { saved = window.localStorage.getItem('newcafe-color-scheme'); } catch (e) {}
+    var auto = body.classList.contains('newcafe-style-auto');
+    var dark = body.classList.contains('newcafe-style-dark');
+    if (saved === 'dark' || saved === 'light') {
+        dark = saved === 'dark';
+    } else if (auto && window.matchMedia) {
+        dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        body.dataset.colorSchemeAuto = '1';
+    }
+    body.classList.toggle('newcafe-style-dark', dark);
+    body.classList.toggle('newcafe-style-light', !dark);
+    body.classList.remove('newcafe-style-auto');
+})();
+</script>
 <?php wp_body_open(); ?>
 
 <header class="newcafe-header" id="header">
@@ -49,6 +68,10 @@
         </nav>
 
         <div class="newcafe-header-actions">
+            <button class="newcafe-theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题" aria-pressed="false">
+                <i class="fa-solid fa-moon newcafe-theme-icon-moon" aria-hidden="true"></i>
+                <i class="fa-solid fa-sun newcafe-theme-icon-sun" aria-hidden="true"></i>
+            </button>
             <button class="newcafe-search-toggle" type="button" aria-label="搜索">
                 <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             </button>

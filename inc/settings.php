@@ -91,8 +91,8 @@ function newcafe_settings_fields(): array {
         ),
         'layout' => array(
             'columns'          => array( '内容列数', 'select', array( 'two' => '双栏', 'one' => '单栏' ) ),
-            'posts_per_page'   => array( '每页文章数量', 'number', '首页、分类、标签、搜索等列表统一生效，1~50 篇。' ),
-            'style'            => array( '站点风格', 'select', array( 'light' => '浅色', 'dark' => '深色' ) ),
+            'posts_per_page'   => array( '每页文章数量', 'number', '首页、分类、标签、搜索等列表统一生效，1~50 篇。推荐 4 / 9 / 12 / 16 等可均匀排布的数量，首页卡片会自动匹配 2~4 列，余数居中。' ),
+            'style'            => array( '站点风格', 'select', array( 'light' => '浅色', 'dark' => '深色', 'auto' => '跟随系统' ) ),
             'sidebar_position' => array( '侧栏位置', 'select', array( 'right' => '右侧', 'left' => '左侧', 'none' => '不显示' ) ),
             'home_mode'        => array( '首页列表模式', 'select', array( 'card' => '卡片', 'list' => '列表' ) ),
         ),

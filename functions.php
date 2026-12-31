@@ -9,10 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'NEWCAFE_VERSION', '1.3.5' );
+define( 'NEWCAFE_VERSION', '1.3.7' );
 
 require_once get_template_directory() . '/inc/settings.php';
 require_once get_template_directory() . '/inc/template-tags.php';
+require_once get_template_directory() . '/inc/markdown.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
 require_once get_template_directory() . '/inc/widgets.php';
 
@@ -226,6 +227,24 @@ function newcafe_excerpt_length( int $length ): int {
 
 function newcafe_excerpt_more( string $more ): string {
     return '…';
+}
+
+/**
+ * 根据当前页卡片数量动态选择列数（2~4 列）：
+ * 优先减少尾行空缺；余数由 CSS 自动居中。
+ * 例：4→4，9→3，10→4，12→4，16→4。
+ */
+function newcafe_card_grid_columns( int $count ): int {
+    if ( $count < 1 ) {
+        return 4;
+    }
+    if ( $count <= 4 ) {
+        return $count;
+    }
+    $penalty4 = 0 === $count % 4 ? 0 : 4 - ( $count % 4 );
+    $penalty3 = 0 === $count % 3 ? 0 : 3 - ( $count % 3 );
+    // 4 列与 3 列尾行空缺相差不超过 1 时优先 4 列，减少行数
+    return $penalty4 <= $penalty3 + 1 ? 4 : 3;
 }
 
 /** 允许旧文章中的磁力链在短代码输出中保留 */

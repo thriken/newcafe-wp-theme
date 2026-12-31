@@ -1,4 +1,4 @@
-/* newcafe 1.3.5 — Material 风格基础样式 */
+/* newcafe 1.3.7 — Material 风格基础样式 */
 :root {
   --nc-primary: #1565c0;
   --nc-primary-dark: #0d47a1;
@@ -28,6 +28,7 @@
 }
 
 body.newcafe-style-dark {
+  color-scheme: dark;
   --nc-bg: #111827;
   --nc-surface: #1f2937;
   --nc-surface-alt: #273449;
@@ -151,8 +152,13 @@ button { cursor: pointer; }
 .newcafe-menu .sub-menu li { display: block; }
 .newcafe-menu .sub-menu a { display: block; width: 100%; padding: 8px 12px; }
 .newcafe-header-actions { grid-area: actions; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.newcafe-theme-toggle,
 .newcafe-search-toggle { border: 0; background: transparent; color: var(--nc-text); padding: 8px; border-radius: 8px; }
+.newcafe-theme-toggle:hover,
 .newcafe-search-toggle:hover { background: var(--nc-surface-alt); }
+.newcafe-theme-icon-sun { display: none; }
+body.newcafe-style-dark .newcafe-theme-icon-moon { display: none; }
+body.newcafe-style-dark .newcafe-theme-icon-sun { display: inline-block; }
 .newcafe-user-area { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
 .newcafe-user-name { color: var(--nc-muted); }
 .newcafe-search-bar { padding: 14px 0; border-top: 1px solid var(--nc-border); background: var(--nc-surface); }
@@ -218,7 +224,21 @@ body.newcafe-sidebar-none .newcafe-sidebar, body.newcafe-columns-one .newcafe-si
 .newcafe-carousel-dot.is-active { background: var(--nc-grad-accent); transform: scale(1.25); }
 
 /* Cards */
-.newcafe-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-bottom: 28px; }
+.newcafe-card-grid { --nc-card-cols: 4; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 28px; }
+.newcafe-card-grid[data-cols="1"] { --nc-card-cols: 1; }
+.newcafe-card-grid[data-cols="2"] { --nc-card-cols: 2; }
+.newcafe-card-grid[data-cols="3"] { --nc-card-cols: 3; }
+.newcafe-card-grid[data-cols="4"] { --nc-card-cols: 4; }
+.newcafe-card-grid > .newcafe-card {
+  flex: 0 1 calc((100% - (var(--nc-card-cols) - 1) * 20px) / var(--nc-card-cols));
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .newcafe-card-grid[data-cols="4"] { --nc-card-cols: 3; }
+}
+@media (max-width: 920px) {
+  .newcafe-card-grid[data-cols] { --nc-card-cols: 2; }
+}
 .newcafe-card {
   background: var(--nc-surface); border-radius: var(--nc-radius);
   overflow: hidden; box-shadow: var(--nc-shadow-1);
@@ -709,7 +729,7 @@ body.newcafe-style-dark .newcafe-notice-act { background: var(--nc-surface-alt);
 }
 @media (max-width: 480px) {
   .newcafe-container { width: min(100% - 24px, var(--nc-container)); }
-  .newcafe-card-grid { grid-template-columns: 1fr; }
+  .newcafe-card-grid[data-cols] { --nc-card-cols: 1; }
   .newcafe-carousel-track { height: 230px; }
   .newcafe-slide-caption { padding: 24px 16px 16px; }
   .newcafe-slide-caption h2 { font-size: 1.15rem; }
